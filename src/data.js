@@ -18,6 +18,7 @@ import Tools9 from "/assets/tools/figma.png";
 import Tools10 from "/assets/tools/html.png";
 import Tools11 from "/assets/tools/css.png";
 import Tools12 from "/assets/tools/flutter.png";
+import Tools13 from "/assets/tools/laravel.png";
 
 export const listTools = [
   {
@@ -103,6 +104,13 @@ export const listTools = [
     nama: "Flutter",
     ket: "Framework",
     dad: "1200",
+  },
+  {
+    id: 13,
+    gambar: Tools13,
+    nama: "Laravel",
+    ket: "Framework",
+    dad: "1300",
   },
 ];
 
@@ -200,4 +208,10 @@ export const listVideo = [
     video: "/video/WHOOSHER PASS.mp4",
     thumbnail: "/assets/video-thumbnail/whoosher.webp",
   },
+//  {
+//   id: 2,
+//   title: "KPI Dashboard",
+//   video: "/video/KPI.mp4",
+//   thumbnail: "/assets/video-thumbnail/LOGO GROW.webp",
+// },
 ];
