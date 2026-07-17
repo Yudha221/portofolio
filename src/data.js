@@ -208,10 +208,10 @@ export const listVideo = [
     video: "/video/WHOOSHER PASS.mp4",
     thumbnail: "/assets/video-thumbnail/whoosher.webp",
   },
-//  {
-//   id: 2,
-//   title: "KPI Dashboard",
-//   video: "/video/KPI.mp4",
-//   thumbnail: "/assets/video-thumbnail/LOGO GROW.webp",
-// },
+{
+id: 2,
+ title: "KPI Dashboard",
+ video: "/video/KPI.mp4",
+thumbnail: "/assets/video-thumbnail/LOGO GROW.webp",
+},
 ];
