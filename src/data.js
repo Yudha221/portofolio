@@ -19,6 +19,9 @@ import Tools10 from "/assets/tools/html.png";
 import Tools11 from "/assets/tools/css.png";
 import Tools12 from "/assets/tools/flutter.png";
 import Tools13 from "/assets/tools/laravel.png";
+import Tools14 from "/assets/tools/pyton.png";
+import Tools15 from "/assets/tools/php.png";
+import Tools16 from "/assets/tools/mysql.png";
 
 export const listTools = [
   {
@@ -112,6 +115,27 @@ export const listTools = [
     ket: "Framework",
     dad: "1300",
   },
+  {
+    id: 14,
+    gambar: Tools14,
+    nama: "Pyton",
+    ket: "Language",
+    dad: "1400",
+  },
+  {
+    id: 15,
+    gambar: Tools15,
+    nama: "php",
+    ket: "Language",
+    dad: "1500",
+  },
+  {
+    id: 16,
+    gambar: Tools16,
+    nama: "MySQL",
+    ket: "Database",
+    dad: "1600",
+  }
 ];
 
 import Proyek1 from "/assets/proyek/proyek1.webp";
