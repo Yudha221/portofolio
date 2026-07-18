@@ -30,7 +30,7 @@ function App() {
 
           <div className="flex items-center sm:gap-4 gap-2">
             <a
-              href="/CV_Yudha Ghilang Rohmansyah_2025 update.pdf"
+              href="/CV_Yudha Ghilang Rohmansyah_2026 update.pdf"
               className="bg-violet-700 p-4 rounded-2xl hover:bg-violet-600"
             >
               Download CV <i className="ri-download-line ri-lg"></i>
@@ -104,6 +104,7 @@ function App() {
             className="text-4xl font-bold mb-2 text-center"
             data-aos="fade-up"
             data-aos-duration="1000"
+            data-aos-once="true"
           >
             Work Experience
           </h1>
@@ -112,6 +113,7 @@ function App() {
             className="text-center opacity-50 mb-14"
             data-aos="fade-up"
             data-aos-delay="200"
+            data-aos-once="true"
           >
             My Path as a Developer
           </p>
@@ -123,6 +125,7 @@ function App() {
                 className="bg-zinc-800 p-6 rounded-xl border border-zinc-700 hover:border-violet-500 hover:-translate-y-2 hover:shadow-lg transition-all duration-300"
                 data-aos="fade-up"
                 data-aos-delay="300"
+                data-aos-once="true"
               >
                 <div className="flex items-start gap-4">
                   {/* Logo */}
@@ -178,27 +181,53 @@ function App() {
             Berikut ini beberapa tools yang bisa saya pakai untuk pembuatan
             Website ataupun Design
           </p>
-          <div className="tools-box mt-14 grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4 ">
-            {listTools.map((tool) => (
-              <div
-                className="flex items-center gap-2 p-3 border border-zinc-600 rounded-md hover:bg-zinc-800 group"
-                key={tool.id}
-                data-aos="fade-up"
-                data-aos-duration="1000"
-                data-aos-delay={tool.dad}
-                data-aos-once="true"
-              >
-                <img
-                  src={tool.gambar}
-                  alt="Tools Image"
-                  className="w-14 bg-zinc-800 p-1 group-hover:bg-zinc-900"
-                />
-                <div>
-                  <h4 className="font-bold">{tool.nama}</h4>
-                  <p className="opacity-50">{tool.ket}</p>
+          <div
+            className="relative w-full overflow-hidden mt-14 py-4"
+            data-aos="fade-up"
+            data-aos-duration="1200"
+            data-aos-delay="600"
+            data-aos-once="true"
+          >
+            {/* Left and Right Gradient Fades */}
+            <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-zinc-900 to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-zinc-900 to-transparent z-10 pointer-events-none" />
+
+            <div className="animate-marquee flex gap-4">
+              {/* Loop Pertama */}
+              {listTools.map((tool) => (
+                <div
+                  className="flex items-center gap-3 p-3 border border-zinc-700 rounded-xl bg-zinc-800/40 hover:bg-zinc-800 hover:border-violet-500/50 min-w-[240px] transition-all duration-300 group select-none"
+                  key={`tool-1-${tool.id}`}
+                >
+                  <img
+                    src={tool.gambar}
+                    alt={tool.nama}
+                    className="w-12 h-12 bg-zinc-800 p-1 rounded-lg group-hover:bg-zinc-900 object-contain"
+                  />
+                  <div>
+                    <h4 className="font-bold text-sm text-white">{tool.nama}</h4>
+                    <p className="opacity-50 text-xs">{tool.ket}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+              {/* Loop Kedua (Duplikasi untuk efek seamless) */}
+              {listTools.map((tool) => (
+                <div
+                  className="flex items-center gap-3 p-3 border border-zinc-700 rounded-xl bg-zinc-800/40 hover:bg-zinc-800 hover:border-violet-500/50 min-w-[240px] transition-all duration-300 group select-none"
+                  key={`tool-2-${tool.id}`}
+                >
+                  <img
+                    src={tool.gambar}
+                    alt={tool.nama}
+                    className="w-12 h-12 bg-zinc-800 p-1 rounded-lg group-hover:bg-zinc-900 object-contain"
+                  />
+                  <div>
+                    <h4 className="font-bold text-sm text-white">{tool.nama}</h4>
+                    <p className="opacity-50 text-xs">{tool.ket}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

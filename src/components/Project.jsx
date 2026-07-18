@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { listProyek, listVideo } from "../data";
 
 const Project = () => {
   const [tab, setTab] = useState("project");
+  const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <div id="proyek" className="mt-20 py-10">
+    <div id="proyek" className="mt-20 py-10 relative">
       <h1 className="text-4xl font-bold mb-2 text-center">Proyek</h1>
 
       <p className="text-center opacity-50 mb-10">
@@ -38,7 +39,17 @@ const Project = () => {
       </div>
 
       {/* CONTENT */}
-      {tab === "project" ? <ProjectList /> : <VideoList />}
+      {tab === "project" ? (
+        <ProjectList onSelectProject={setSelectedProject} />
+      ) : (
+        <VideoList />
+      )}
+
+      {/* Project Detail Drawer */}
+      <ProjectDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 };
@@ -49,46 +60,50 @@ export default Project;
 /* LIST PROJECT */
 /* ===================== */
 
-const ProjectList = () => {
+const ProjectList = ({ onSelectProject }) => {
   return (
     <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
       {listProyek.map((proyek, index) => (
         <div
           key={proyek.id}
-          className="p-4 bg-zinc-800 rounded-lg hover:-translate-y-2 transition duration-300"
+          className="p-4 bg-zinc-800 rounded-lg hover:-translate-y-2 transition duration-300 flex flex-col justify-between"
           data-aos="fade-up"
           data-aos-duration="1000"
           data-aos-delay={index * 100}
           data-aos-once="true"
         >
-          <img
-            src={proyek.gambar}
-            alt={proyek.nama}
-            className="w-full aspect-video object-cover rounded-md hover:scale-105 transition duration-500"
-          />
+          <div>
+            <div className="overflow-hidden rounded-md aspect-video">
+              <img
+                src={proyek.gambar}
+                alt={proyek.nama}
+                className="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
 
-          <h1 className="text-2xl font-bold my-4">{proyek.nama}</h1>
+            <h1 className="text-2xl font-bold my-4">{proyek.nama}</h1>
 
-          <p className="text-base/loose mb-4">{proyek.desk}</p>
+            <p className="text-base/loose mb-4 line-clamp-3">{proyek.desk}</p>
 
-          <div className="flex flex-wrap gap-2">
-            {proyek.tools.map((tool, index) => (
-              <p
-                key={index}
-                className="py-1 px-3 border border-zinc-500 bg-zinc-600 rounded-md text-sm font-semibold"
-              >
-                {tool}
-              </p>
-            ))}
+            <div className="flex flex-wrap gap-2">
+              {proyek.tools.map((tool, index) => (
+                <p
+                  key={index}
+                  className="py-1 px-3 border border-zinc-500 bg-zinc-600 rounded-md text-sm font-semibold"
+                >
+                  {tool}
+                </p>
+              ))}
+            </div>
           </div>
 
           <div className="mt-6 text-center">
-            <a
-              href="#"
-              className="bg-violet-700 p-2 rounded-lg block hover:bg-violet-600"
+            <button
+              onClick={() => onSelectProject(proyek)}
+              className="bg-violet-700 p-2 rounded-lg block w-full hover:bg-violet-600 cursor-pointer text-white font-semibold transition"
             >
               Lihat Project
-            </a>
+            </button>
           </div>
         </div>
       ))}
@@ -149,5 +164,156 @@ const VideoList = () => {
         </div>
       ))}
     </div>
+  );
+};
+
+/* ===================== */
+/* PROJECT DETAIL DRAWER */
+/* ===================== */
+
+const ProjectDrawer = ({ project, onClose }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (project) {
+      const timer = setTimeout(() => setIsOpen(true), 10);
+      document.body.style.overflow = "hidden";
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = "";
+      };
+    } else {
+      setIsOpen(false);
+      document.body.style.overflow = "";
+    }
+  }, [project]);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    setTimeout(() => {
+      onClose();
+    }, 500); // match transition duration
+  };
+
+  if (!project) return null;
+
+  const renderDescription = (text) => {
+    if (!text) return null;
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = text.split(urlRegex);
+    return parts.map((part, index) => {
+      if (part.match(urlRegex)) {
+        return (
+          <a
+            key={index}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-400 hover:text-violet-300 underline break-all font-semibold inline-flex items-center gap-1 transition-colors"
+          >
+            {part} <i className="ri-external-link-line text-xs"></i>
+          </a>
+        );
+      }
+      return part;
+    });
+  };
+
+  const getWebsiteUrl = (text) => {
+    if (!text) return null;
+    const match = text.match(/https?:\/\/[^\s]+/g);
+    return match ? match[0] : null;
+  };
+
+  const websiteUrl = getWebsiteUrl(project.ket);
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div
+        onClick={handleClose}
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998] transition-opacity duration-500 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Drawer */}
+      <div
+        className={`fixed right-0 top-0 h-full w-full sm:w-[85vw] md:w-[60vw] xl:w-[45vw] bg-[#121214] border-l border-zinc-800 z-[9999] shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b border-zinc-800 bg-[#121214]/90 backdrop-blur-md sticky top-0 z-10">
+          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <i className="ri-folder-info-line text-violet-500"></i> Detail Proyek
+          </h2>
+          <button
+            onClick={handleClose}
+            className="p-2 text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-full transition flex items-center justify-center cursor-pointer"
+            aria-label="Tutup"
+          >
+            <i className="ri-close-large-line text-lg"></i>
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+          {/* Image */}
+          <div className="rounded-xl overflow-hidden shadow-lg border border-zinc-800 bg-zinc-950 aspect-video">
+            <img
+              src={project.gambar}
+              alt={project.nama}
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Title & Badges */}
+          <div className="space-y-4">
+            <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+              {project.nama}
+            </h1>
+            
+            {/* Tech Badges */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {project.tools.map((tool, index) => (
+                <span
+                  key={index}
+                  className="py-1 px-3.5 border border-violet-500/30 bg-violet-500/10 text-violet-300 rounded-full text-xs font-semibold tracking-wide"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <hr className="border-zinc-800" />
+
+          {/* Detailed Info */}
+          <div className="space-y-3">
+            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+              <i className="ri-file-text-line text-violet-500"></i> Tentang Proyek
+            </h3>
+            <p className="text-base leading-relaxed text-zinc-300 text-justify whitespace-pre-line bg-zinc-950/40 p-5 rounded-xl border border-zinc-800">
+              {renderDescription(project.ket || project.desk)}
+            </p>
+          </div>
+
+          {/* Action Links */}
+          {websiteUrl && (
+            <div className="pt-4">
+              <a
+                href={websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-violet-700 hover:bg-violet-600 text-white font-bold p-3 px-6 rounded-xl transition shadow-lg w-full text-center cursor-pointer"
+              >
+                Kunjungi Situs Resmi <i className="ri-arrow-right-up-line"></i>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
   );
 };
