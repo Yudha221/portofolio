@@ -7,10 +7,10 @@ const Project = () => {
 
   return (
     <div id="proyek" className="mt-20 py-10 relative">
-      <h1 className="text-4xl font-bold mb-2 text-center">Proyek</h1>
+      <h1 className="text-4xl font-bold mb-2 text-center">Project</h1>
 
       <p className="text-center opacity-50 mb-10">
-        Berikut ini beberapa proyek yang sudah saya buat.
+        Berikut ini beberapa Project yang sudah saya buat.
       </p>
 
       {/* TAB BUTTON */}

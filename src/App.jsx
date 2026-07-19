@@ -23,7 +23,7 @@ function App() {
           </h1>
 
           <p className="text-base/loose mb-6 opacity-50">
-            Saya mempunyai ketertarikan dalam bidang Programing, terutama pada
+            Saya mempunyai ketertarikan dalam bidang Programming, terutama pada
             pembuatan Website dan Mobile app, ketertarikan ini sudah berlangsung
             lebih dari 4 Tahun untuk semua bidang.
           </p>
@@ -270,7 +270,7 @@ function App() {
               <input
                 type="text"
                 name="nama"
-                placeholder="Masukan Nama..."
+                placeholder="Masukkan Nama..."
                 className="border border-zinc-500 p-2 rounded-md"
                 required
               />
@@ -280,7 +280,7 @@ function App() {
               <input
                 type="email"
                 name="email"
-                placeholder="Masukan Email...."
+                placeholder="Masukkan Email..."
                 className="border border-zinc-500 p-2 rounded-md"
                 required
               />
@@ -301,7 +301,7 @@ function App() {
             </div>
             <div className="text-center">
               <button
-                typeof="submit"
+                type="submit"
                 className="bg-violet-700 p-3 rounded-lg w-full cursor-pointer border border-zinc-600 hover:bg-violet-600"
               >
                 Kirim Pesan
