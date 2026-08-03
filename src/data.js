@@ -22,6 +22,7 @@ import Tools13 from "/assets/tools/laravel.png";
 import Tools14 from "/assets/tools/pyton.png";
 import Tools15 from "/assets/tools/php.png";
 import Tools16 from "/assets/tools/mysql.png";
+import Tools17 from "/assets/tools/postgresql.png";
 
 export const listTools = [
   {
@@ -135,7 +136,14 @@ export const listTools = [
     nama: "MySQL",
     ket: "Database",
     dad: "1600",
-  }
+  },
+  {
+    id: 17,
+    gambar: Tools17,
+    nama: "postgresql",
+    ket: "Database",
+    dad: "1700",
+  },
 ];
 
 import Proyek1 from "/assets/proyek/proyek1.webp";
@@ -150,6 +158,7 @@ export const listProyek = [
     id: 1,
     gambar: Proyek1,
     nama: "Website Quiz",
+    kategori: "web",
     desk: "Sistem kuis interaktif berbasis web dengan tampilan sederhana dan mudah digunakan.",
     ket: "website sederhana kuis pembelajaran interaktif yang digunakan untuk ice-breaking saat saya mengajar untuk saudara saya",
     tools: ["HTML", "CSS", "Javascript"],
@@ -159,6 +168,7 @@ export const listProyek = [
     id: 2,
     gambar: Proyek2,
     nama: "Warung Kenna App",
+    kategori: "mobile",
     desk: "Aplikasi kasir sederhana untuk membantu pencatatan transaksi di Warung Kenna.",
     ket: "aplikasi kasir untuk kegiatan transaksi jual beli yang terhubung dengan printer thermal untuk struknya dan juga menggunakan Firebase untuk auth serta menggunakan SQLite untuk databasenya",
     tools: ["Flutter", "Firebase"],
@@ -168,6 +178,7 @@ export const listProyek = [
     id: 3,
     gambar: Proyek3,
     nama: "Chatbot Penyakit Jantung",
+    kategori: "ai",
     desk: "Chatbot edukasi kesehatan jantung berbasis AI dengan Flask dan Python.",
     ket: "menggunakan model LLM yang di mana mengambil vektor dari Pinecone yang dihubungkan melalui Hugging Face dan menggunakan data dari PDF yang diekstrak menjadi embedding",
     tools: ["Python", "Flask"],
@@ -177,6 +188,7 @@ export const listProyek = [
     id: 4,
     gambar: Proyek4,
     nama: "Aplikasi Dan Website Yudha Klinik",
+    kategori: "web-mobile",
     desk: "Sistem klinik terintegrasi berupa aplikasi mobile dan website untuk kebutuhan layanan pasien.",
     ket: "aplikasi dan website dari Yudha Klinik yang dihubungkan dengan IP dari website ke aplikasi yang di mana website berperan menjadi backend dan aplikasi berperan menjadi frontend yang di mana digunakan oleh suster atau dokter yang bertugas. website bisa diakses dengan web https://YudhaKlinik.my.id",
     tools: ["Flutter", "Laravel", "TablePlus"],
@@ -186,6 +198,7 @@ export const listProyek = [
     id: 5,
     gambar: Proyek5,
     nama: "Website Yun's Collection",
+    kategori: "web",
     desk: "Website katalog produk untuk menampilkan koleksi fashion dari Yun's Collection.",
     ket: "website katalog jualan fashion dari ibu saya yang dijual secara online dan juga offline",
     tools: ["HTML", "CSS", "Javascript"],
@@ -195,6 +208,7 @@ export const listProyek = [
     id: 6,
     gambar: Proyek6,
     nama: "Website Portofolio",
+    kategori: "web",
     desk: "Website portofolio pribadi untuk menampilkan proyek, skill, dan informasi diri.",
     ket: "website yang di mana menjelaskan tentang portofolio yang sudah dikerjakan oleh saya dan juga tools atau bahasa pemrograman yang saya gunakan",
     tools: ["React JS", "TailwindCSS"],

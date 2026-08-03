@@ -4,6 +4,14 @@ import { listProyek, listVideo } from "../data";
 const Project = () => {
   const [tab, setTab] = useState("project");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [filter, setFilter] = useState("all");
+
+  const categories = [
+    { id: "all", name: "Semua" },
+    { id: "web", name: "Website" },
+    { id: "mobile", name: "Aplikasi Mobile" },
+    { id: "ai", name: "AI & Data" },
+  ];
 
   return (
     <div id="proyek" className="mt-20 py-10 relative">
@@ -14,13 +22,13 @@ const Project = () => {
       </p>
 
       {/* TAB BUTTON */}
-      <div className="flex justify-center gap-4 mb-10">
+      <div className="flex justify-center gap-4 mb-6">
         <button
           onClick={() => setTab("project")}
-          className={`px-6 py-2 rounded-lg ${
+          className={`px-6 py-2 rounded-lg cursor-pointer font-semibold transition ${
             tab === "project"
-              ? "bg-violet-700 text-white"
-              : "bg-zinc-700 text-white"
+              ? "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md shadow-violet-500/20"
+              : "bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:bg-zinc-700/80"
           }`}
         >
           Project
@@ -28,19 +36,38 @@ const Project = () => {
 
         <button
           onClick={() => setTab("video")}
-          className={`px-6 py-2 rounded-lg ${
+          className={`px-6 py-2 rounded-lg cursor-pointer font-semibold transition ${
             tab === "video"
-              ? "bg-violet-700 text-white"
-              : "bg-zinc-700 text-white"
+              ? "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md shadow-violet-500/20"
+              : "bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:bg-zinc-700/80"
           }`}
         >
           Video
         </button>
       </div>
 
+      {/* FILTER KATEGORI (Hanya untuk Project Tab) */}
+      {tab === "project" && (
+        <div className="flex flex-wrap justify-center gap-2 mb-10 max-w-xl mx-auto px-4">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setFilter(cat.id)}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                filter === cat.id
+                  ? "bg-violet-600/20 text-violet-300 border-violet-500/50"
+                  : "bg-zinc-900/40 text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-zinc-300"
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* CONTENT */}
       {tab === "project" ? (
-        <ProjectList onSelectProject={setSelectedProject} />
+        <ProjectList filter={filter} onSelectProject={setSelectedProject} />
       ) : (
         <VideoList />
       )}
@@ -60,20 +87,27 @@ export default Project;
 /* LIST PROJECT */
 /* ===================== */
 
-const ProjectList = ({ onSelectProject }) => {
+const ProjectList = ({ filter, onSelectProject }) => {
+  const filteredProjects = listProyek.filter((proyek) => {
+    if (filter === "all") return true;
+    if (filter === "web") return proyek.kategori === "web" || proyek.kategori === "web-mobile";
+    if (filter === "mobile") return proyek.kategori === "mobile" || proyek.kategori === "web-mobile";
+    return proyek.kategori === filter;
+  });
+
   return (
     <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
-      {listProyek.map((proyek, index) => (
+      {filteredProjects.map((proyek, index) => (
         <div
           key={proyek.id}
-          className="p-4 bg-zinc-800 rounded-lg hover:-translate-y-2 transition duration-300 flex flex-col justify-between"
+          className="p-4 bg-zinc-800/40 backdrop-blur-md border border-zinc-700/50 rounded-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between hover:border-violet-500/30 hover:shadow-[0_10px_30px_rgba(139,92,246,0.1)]"
           data-aos="fade-up"
           data-aos-duration="1000"
           data-aos-delay={index * 100}
           data-aos-once="true"
         >
           <div>
-            <div className="overflow-hidden rounded-md aspect-video">
+            <div className="overflow-hidden rounded-lg aspect-video border border-zinc-700/30">
               <img
                 src={proyek.gambar}
                 alt={proyek.nama}
@@ -81,15 +115,15 @@ const ProjectList = ({ onSelectProject }) => {
               />
             </div>
 
-            <h1 className="text-2xl font-bold my-4">{proyek.nama}</h1>
+            <h1 className="text-2xl font-bold my-4 text-white">{proyek.nama}</h1>
 
-            <p className="text-base/loose mb-4 line-clamp-3">{proyek.desk}</p>
+            <p className="text-base/loose mb-4 line-clamp-3 text-zinc-400">{proyek.desk}</p>
 
             <div className="flex flex-wrap gap-2">
               {proyek.tools.map((tool, index) => (
                 <p
                   key={index}
-                  className="py-1 px-3 border border-zinc-500 bg-zinc-600 rounded-md text-sm font-semibold"
+                  className="py-1 px-3 border border-zinc-700/60 bg-zinc-800/40 backdrop-blur-sm rounded-md text-xs font-semibold text-zinc-300"
                 >
                   {tool}
                 </p>
@@ -100,7 +134,7 @@ const ProjectList = ({ onSelectProject }) => {
           <div className="mt-6 text-center">
             <button
               onClick={() => onSelectProject(proyek)}
-              className="bg-violet-700 p-2 rounded-lg block w-full hover:bg-violet-600 cursor-pointer text-white font-semibold transition"
+              className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white p-2.5 rounded-lg block w-full hover:bg-violet-600 cursor-pointer font-semibold transition"
             >
               Lihat Project
             </button>
