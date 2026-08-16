@@ -23,6 +23,7 @@ import Tools14 from "/assets/tools/pyton.png";
 import Tools15 from "/assets/tools/php.png";
 import Tools16 from "/assets/tools/mysql.png";
 import Tools17 from "/assets/tools/postgresql.png";
+import Tools18 from "/assets/tools/prisma.png";
 
 export const listTools = [
   {
@@ -144,6 +145,13 @@ export const listTools = [
     ket: "Database",
     dad: "1700",
   },
+  {
+    id: 18,
+    gambar: Tools18,
+    nama: "Prisma",
+    ket: "ORM",
+    dad: "1800",
+  },
 ];
 
 import Proyek1 from "/assets/proyek/proyek1.webp";
@@ -152,6 +160,7 @@ import Proyek3 from "/assets/proyek/proyek3.webp";
 import Proyek4 from "/assets/proyek/proyek4.webp";
 import Proyek5 from "/assets/proyek/proyek5.webp";
 import Proyek6 from "/assets/proyek/proyek6.webp";
+import Proyek7 from "/assets/proyek/proyek7.webp";
 
 export const listProyek = [
   {
@@ -213,6 +222,16 @@ export const listProyek = [
     ket: "website yang di mana menjelaskan tentang portofolio yang sudah dikerjakan oleh saya dan juga tools atau bahasa pemrograman yang saya gunakan",
     tools: ["React JS", "TailwindCSS"],
     dad: "700",
+  },
+  {
+    id: 7,
+    gambar: Proyek7,
+    nama: "Website Job Application Tracker Pribadi",
+    kategori: "web",
+    desk: "Platform berbasis web untuk membantu pengguna mengelola, memantau, dan menganalisis seluruh proses lamaran kerja secara terstruktur.",
+    ket: "Website yang digunakan untuk mencatat informasi perusahaan dan posisi yang dilamar, memantau status setiap lamaran, mengelola jadwal interview, serta melihat statistik dan perkembangan proses rekrutmen melalui dashboard.",
+    tools: ["Next JS", "TypeScript", "TailwindCSS", "PostgreSQL", "Prisma"],
+    dad: "800",
   },
 ];
 
