@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import DataImage from "./data";
-import { listTools, listExperience } from "./data";
+import { listTools } from "./data";
 import Project from "./components/Project";
+import Timeline from "./components/Timeline";
 
 // Komponen Typewriter Mandiri
 const Typewriter = ({ words, speed = 100, delay = 2500 }) => {
@@ -168,38 +169,7 @@ function App() {
             My Path as a Developer
           </p>
 
-          <div className="grid md:grid-cols-2 grid-cols-1 gap-8">
-            {listExperience.map((exp) => (
-              <div
-                key={exp.id}
-                className="bg-zinc-800/40 backdrop-blur-md border border-zinc-700/50 p-6 rounded-xl hover:border-violet-500/50 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(139,92,246,0.15)] transition-all duration-300"
-                data-aos="fade-up"
-                data-aos-delay="300"
-                data-aos-once="true"
-              >
-                <div className="flex items-start gap-4">
-                  {exp.gambar && (
-                    <div className="bg-zinc-700/50 p-3 rounded-xl transition">
-                      <img
-                        src={exp.gambar}
-                        alt={exp.tempat}
-                        className="w-10 h-10 object-contain"
-                      />
-                    </div>
-                  )}
-
-                  <div className="flex-1">
-                    <h2 className="text-xl font-semibold">{exp.posisi}</h2>
-                    <p className="text-violet-400 text-sm">{exp.tempat}</p>
-                    <p className="text-xs opacity-50 mb-3">{exp.tahun}</p>
-                    <p className="text-sm leading-relaxed opacity-80 text-justify">
-                      {exp.desk}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Timeline />
         </div>
 
         {/* TOOLS */}

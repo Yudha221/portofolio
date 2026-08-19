@@ -245,7 +245,14 @@ export const listExperience = [
     posisi: "Assist HPIT in Internal Development",
     tempat: "PT Kereta Cepat Indonesia China | Internship",
     tahun: "2025 - 2026",
-    desk: "Bertanggung jawab dalam perancangan UI/UX serta turut mengembangkan aplikasi dan website yang digunakan untuk kebutuhan internal perusahaan.",
+    points: [
+      "Merancang dan mengembangkan UI/UX aplikasi internal agar lebih modern, intuitif, dan ramah pengguna menggunakan <strong>React</strong>, <strong>Next.js</strong>, <strong>Vue</strong>, dan <strong>Nuxt</strong>.",
+      "Merancang UI/UX aplikasi internal agar lebih modern, intuitif, dan ramah pengguna menggunakan <strong>Figma</strong>.",
+      "Mengembangkan aplikasi mobile untuk mendukung kebutuhan operasional internal menggunakan <strong>Flutter</strong>.",
+      "Mengintegrasikan API dan mengelola logika aplikasi untuk mendukung kebutuhan back-end sistem menggunakan <strong>Node.js</strong>, <strong>Bun</strong>, dan <strong>Elysia</strong>.",
+      "Melakukan testing, bug fixing, dan maintenance serta berkolaborasi lintas tim untuk memastikan aplikasi berjalan dengan baik."
+    ],
+    tools: ["Next JS", "PostgreSQL", "Figma", "Elysia JS", "Flutter", "Bun"]
   },
   {
     id: 2,
@@ -254,7 +261,12 @@ export const listExperience = [
     tempat:
       "Lembaga Pengembangan Komputerisasi Universitas Gunadarma | Internship",
     tahun: "2024 - 2025",
-    desk: "Mendampingi kegiatan praktikum serta membimbing mahasiswa selama sesi laboratorium, melakukan pemeliharaan perangkat keras dan sistem untuk mendukung operasional laboratorium, serta berperan sebagai asisten dan host dalam sesi kelas maupun pelatihan teknis.",
+    points: [
+      "Membimbing mahasiswa selama sesi praktikum dalam pemecahan masalah algoritma dan coding.",
+      "Melakukan pemeliharaan rutin, konfigurasi jaringan, serta troubleshooting sistem laboratorium.",
+      "Berperan sebagai asisten pengajar dan host dalam sesi kelas, seminar, dan pelatihan teknologi."
+    ],
+    tools: ["MS Office", "Hardware", "Troubleshooting"]
   },
 ];
 
