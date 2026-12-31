@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import DataImage from "./data";
-import TechnicalStack from "./components/TechnicalStack";
+// import TechnicalStack from "./components/TechnicalStack";
 import Project from "./components/Project";
 import Timeline from "./components/Timeline";
 
@@ -176,7 +176,7 @@ function App() {
           <Timeline />
         </div>
 
-        <TechnicalStack />
+        {/* <TechnicalStack /> */}
       </div>
 
       <Project />
