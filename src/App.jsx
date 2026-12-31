@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import DataImage from "./data";
-import { listTools } from "./data";
+// import TechnicalStack from "./components/TechnicalStack";
 import Project from "./components/Project";
 import Timeline from "./components/Timeline";
 
@@ -55,15 +55,15 @@ function App() {
           <div className="flex items-center gap-3 mb-6 bg-zinc-800/40 backdrop-blur-md border border-zinc-700/50 w-fit p-4 rounded-2xl">
             <img
               src={DataImage.HeroImage}
-              alt="Hero Image"
+              alt="Yudha Ghilang Rohmansyah"
               className="w-10 rounded-md"
               loading="lazy"
             />
-            <q>kode yang indah lahir dari ketekunan.😊</q>
+            <q>Beautiful code comes from persistence. &#x1F60A;</q>
           </div>
 
           <h1 className="text-5xl/tight font-bold mb-3">
-            Hi, Saya <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Yudha Ghilang</span>
+            Hi, I'm <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Yudha Ghilang</span>
           </h1>
           <h2 className="text-2xl font-semibold mb-6 text-zinc-300 h-8">
             <Typewriter 
@@ -73,15 +73,20 @@ function App() {
             />
           </h2>
 
-          <p className="text-base/loose mb-6 opacity-50">
-            Saya mempunyai ketertarikan dalam bidang Programming, terutama pada
-            pembuatan Website dan Mobile app, ketertarikan ini sudah berlangsung
-            lebih dari 4 Tahun untuk semua bidang.
+          <p className="text-base/loose mb-6 opacity-50" lang="en">
+            I currently work as a Frontend Developer at{" "}
+            <strong className="font-semibold">Weekend Inc.</strong> My experience
+            spans full-stack web development and mobile applications. During my
+            internship at PT Kereta Cepat Indonesia
+            China (KCIC), I designed interfaces in Figma, built internal tools
+            with Next.js and Flutter, and integrated APIs using Bun and ElysiaJS.
+            I also worked with other teams to test features, fix bugs, and
+            maintain applications.
           </p>
 
           <div className="flex items-center sm:gap-4 gap-2">
             <a
-              href="/CV_Yudha Ghilang Rohmansyah_2026 update.pdf"
+              href="/CV_Yudha Ghilang Rohmansyah_2027 update.pdf"
               className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold p-4 rounded-2xl shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] transition-all duration-300"
             >
               Download CV <i className="ri-download-line ri-lg"></i>
@@ -91,14 +96,14 @@ function App() {
               href="#proyek"
               className="bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700 hover:border-zinc-500 backdrop-blur-sm p-4 rounded-2xl transition-all duration-300"
             >
-              Lihat Project <i className="ri-arrow-down-line ri-lg"></i>
+              View Projects <i className="ri-arrow-down-line ri-lg"></i>
             </a>
           </div>
         </div>
 
         <img
           src={DataImage.HeroImage}
-          alt="Hero Image"
+          alt="Yudha Ghilang Rohmansyah"
           className="w-[500px] md:ml-auto animate__animated animate__fadeInUp animate__delay-4s hover:-translate-y-2 transition-transform duration-500"
           loading="lazy"
         />
@@ -114,21 +119,20 @@ function App() {
         >
           <img
             src={DataImage.HeroImage}
-            alt="Image"
+            alt="Yudha Ghilang Rohmansyah"
             className="w-12 rounded-md mb-10 sm:hidden"
             loading="lazy"
           />
           <p className="text-base/loose mb-10 text-justify">
-            Hi, perkenalkan saya Yudha Ghilang Rohmansyah, seorang Front-End
-            Developer, Web Developer, Mobile Developer, dan UI/UX Designer. Saya
-            percaya bahwa desain dan fungsionalitas harus berjalan beriringan,
-            sehingga setiap proyek yang saya kembangkan tidak hanya terlihat
-            menarik, tetapi juga memberikan pengalaman pengguna yang optimal.
+            I'm Yudha Ghilang Rohmansyah, a frontend developer with experience
+            in web development, mobile apps, and UI/UX design. I bring design
+            and functionality together to build interfaces that look good and
+            make everyday tasks easier.
           </p>
           <div className="flex items-center justify-between">
             <img
               src={DataImage.HeroImage}
-              alt="Image"
+              alt="Yudha Ghilang Rohmansyah"
               className="w-12 rounded-md sm:block hidden"
               loading="lazy"
             />
@@ -137,13 +141,13 @@ function App() {
                 <h1 className="text-4xl mb-1 font-bold">
                   10<span className="text-violet-500">+</span>
                 </h1>
-                <p className="text-sm opacity-70">Project Selesai</p>
+                <p className="text-sm opacity-70">Completed Projects</p>
               </div>
               <div>
                 <h1 className="text-4xl mb-1 font-bold">
                   1<span className="text-violet-500">+</span>
                 </h1>
-                <p className="text-sm opacity-70">Tahun Pengalaman</p>
+                <p className="text-sm opacity-70">Years of Experience</p>
               </div>
             </div>
           </div>
@@ -172,72 +176,7 @@ function App() {
           <Timeline />
         </div>
 
-        {/* TOOLS */}
-        <div className="tools mt-32">
-          <h1
-            className="text-4xl/snug font-bold mb-4 "
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-once="true"
-          >
-            Tools yang dipakai
-          </h1>
-          <p
-            className="xl:w-2/5 lg:w-2/4 md:w-2/3 sm:w-3/4 w-full text-base/loose opacity-50"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-delay="300"
-            data-aos-once="true"
-          >
-            Berikut ini beberapa tools yang bisa saya pakai untuk pembuatan
-            Website ataupun Design
-          </p>
-          <div
-            className="relative w-full overflow-hidden mt-14 py-4"
-            data-aos="fade-up"
-            data-aos-duration="1200"
-            data-aos-delay="600"
-            data-aos-once="true"
-          >
-            <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-zinc-900 to-transparent z-10 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-zinc-900 to-transparent z-10 pointer-events-none" />
-
-            <div className="animate-marquee flex gap-4">
-              {listTools.map((tool) => (
-                <div
-                  className="flex items-center gap-3 p-3 border border-zinc-700/50 rounded-xl bg-zinc-800/20 backdrop-blur-sm hover:bg-zinc-800/80 hover:border-violet-500/50 min-w-[240px] transition-all duration-300 group select-none"
-                  key={`tool-1-${tool.id}`}
-                >
-                  <img
-                    src={tool.gambar}
-                    alt={tool.nama}
-                    className="w-12 h-12 bg-zinc-800 p-1 rounded-lg group-hover:bg-zinc-900 object-contain"
-                  />
-                  <div>
-                    <h4 className="font-bold text-sm text-white">{tool.nama}</h4>
-                    <p className="opacity-50 text-xs">{tool.ket}</p>
-                  </div>
-                </div>
-              ))}
-              {listTools.map((tool) => (
-                <div
-                  className="flex items-center gap-3 p-3 border border-zinc-700/50 rounded-xl bg-zinc-800/20 backdrop-blur-sm hover:bg-zinc-800/80 hover:border-violet-500/50 min-w-[240px] transition-all duration-300 group select-none"
-                  key={`tool-2-${tool.id}`}
-                >
-                  <img
-                    src={tool.gambar}
-                    alt={tool.nama}
-                    className="w-12 h-12 bg-zinc-800 p-1 rounded-lg group-hover:bg-zinc-900 object-contain"
-                  />
-                  <div>
-                    <h4 className="font-bold text-sm text-white">{tool.nama}</h4>
-                    <p className="opacity-50 text-xs">{tool.ket}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* <TechnicalStack /> */}
       </div>
 
       <Project />
@@ -250,7 +189,7 @@ function App() {
           data-aos-duration="1000"
           data-aos-once="true"
         >
-          Kontak
+          Contact
         </h1>
         <p
           className="text-base/loose text-center mb-8 opacity-50"
@@ -259,7 +198,7 @@ function App() {
           data-aos-delay="300"
           data-aos-once="true"
         >
-          Mari terhubung dengan saya
+          Let's connect
         </p>
 
         <form
@@ -274,11 +213,11 @@ function App() {
         >
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <label className="font-semibold text-sm text-zinc-300">Nama Lengkap</label>
+              <label className="font-semibold text-sm text-zinc-300">Full Name</label>
               <input
                 type="text"
                 name="nama"
-                placeholder="Masukkan Nama..."
+                placeholder="Enter your name..."
                 className="border border-zinc-700/80 bg-zinc-900/60 p-3 rounded-lg text-white focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
               />
@@ -288,14 +227,14 @@ function App() {
               <input
                 type="email"
                 name="email"
-                placeholder="Masukkan Email..."
+                placeholder="Enter your email..."
                 className="border border-zinc-700/80 bg-zinc-900/60 p-3 rounded-lg text-white focus:outline-none focus:border-violet-500/50 transition-colors"
                 required
               />
             </div>
             <div className="flex flex-col gap-2">
               <label htmlFor="pesan" className="font-semibold text-sm text-zinc-300">
-                Pesan
+                Message
               </label>
               <textarea
                 name="pesan"
@@ -303,7 +242,7 @@ function App() {
                 cols="45"
                 rows="6"
                 className="border border-zinc-700/80 bg-zinc-900/60 p-3 rounded-lg text-white focus:outline-none focus:border-violet-500/50 transition-colors resize-none"
-                placeholder="Pesan..."
+                placeholder="Write your message..."
                 required
               ></textarea>
             </div>
@@ -312,7 +251,7 @@ function App() {
                 type="submit"
                 className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold p-3.5 rounded-xl w-full cursor-pointer transition-all duration-300 shadow-md"
               >
-                Kirim Pesan
+                Send Message
               </button>
             </div>
           </div>
